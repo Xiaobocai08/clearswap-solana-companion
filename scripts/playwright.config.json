@@ -1,0 +1,11 @@
+{
+  "browser": {
+    "browserName": "chromium",
+    "launchOptions": {
+      "channel": "chrome",
+      "headless": true,
+      "args": ["--renderer-process-limit=1","--num-raster-threads=1","--disable-gpu","--disable-background-networking","--js-flags=--single-threaded"]
+    },
+    "contextOptions": {"viewport":{"width":390,"height":844},"deviceScaleFactor":1,"reducedMotion":"reduce"}
+  }
+}

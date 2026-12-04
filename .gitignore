@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+output/
+demo/*.mp4
+demo/*.webm
+data/.capture-progress*
+data/.snapshot.tmp
+.playwright-cli/
+*.log
+codex_*.md
+codex_*.txt

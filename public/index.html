@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f7fa"><meta name="description" content="Check a Solana token before a swap, or turn a local price into a wallet-ready payment.">
+  <title>ClearSwap · Solana safety &amp; payments</title>
+  <link rel="icon" href="/brand.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+<svg class="glyphs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="glyph-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v5c0 5.5-3.4 8.8-8 11-4.6-2.2-8-5.5-8-11V6l8-3Z"/><path d="m8.7 12 2.3 2.4 4.6-4.9"/></symbol>
+<symbol id="glyph-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8H5a2.1 2.1 0 0 1-.4-4.2L16 2.5v3"/><path d="M3 6.3V19a2 2 0 0 0 2 2h15V8m0 4h-5v5h5"/><path d="M17 14.5h.1"/></symbol>
+<symbol id="glyph-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></symbol>
+<symbol id="glyph-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="glyph-paste" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="13" height="16" rx="2"/><rect x="9" y="3" width="7" height="4" rx="1"/></symbol>
+<symbol id="glyph-depth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 9-5 9 5-9 5-9-5Zm0 5 9 5 9-5m-18 5 9 5 9-5"/></symbol>
+<symbol id="glyph-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+<symbol id="glyph-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="glyph-pressure" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v15m-4-4 4 4 4-4m6 5V5m-4 4 4-4 4 4"/></symbol>
+<symbol id="glyph-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h4l3-8 5 14 3-8 2 2h3"/></symbol>
+<symbol id="glyph-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="glyph-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v6h-6M4 20v-6h6"/><path d="M5.2 8.3A7.5 7.5 0 0 1 18 6l2 4M4 14l2 4a7.5 7.5 0 0 0 12.8-2.3"/></symbol>
+<symbol id="glyph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="glyph-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9h.01"/></symbol>
+<symbol id="glyph-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2V3Z"/><path d="M8.5 8h7m-7 4h5"/></symbol>
+<symbol id="glyph-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V4H4v12h4"/></symbol>
+<symbol id="glyph-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-5 1-3 3a3.5 3.5 0 0 0 5 5l3-3m-4-8 3-3a3.5 3.5 0 0 1 5 5l-3 3"/></symbol>
+<symbol id="glyph-warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v9m0 4v.2"/></symbol>
+<symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+<symbol id="glyph-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2m4-2v6h-4m-4-2v2"/></symbol>
+<symbol id="glyph-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h7v7m0-7L10 14"/><path d="M10 5H5v14h14v-5"/></symbol></defs></svg>
+
+<header class="top"><div class="top-inner">
+  <a class="brand" href="/" aria-label="ClearSwap home"><img src="/brand.svg" width="36" height="36" alt="">ClearSwap</a>
+  <nav aria-label="App mode"><button id="nav-check" type="button" aria-pressed="true"><svg><use href="#glyph-shield"/></svg>Safety Check</button><button id="nav-pay" type="button" aria-pressed="false"><svg><use href="#glyph-wallet"/></svg>Pay Any Token</button></nav>
+  <div class="network"><i class="sol-mark" aria-hidden="true"></i>Solana mainnet</div>
+</div></header>
+<main>
+  <section class="intro"><h1 id="title">Check before you swap<span>.</span></h1><p id="subtitle">See what a Solana token means for your money in five simple checks.</p></section>
+  <div id="safety" class="columns">
+    <form id="check-form" class="card form-card">
+      <div class="card-title"><span class="square mint"><svg><use href="#glyph-swap"/></svg></span><h2>Your swap</h2></div>
+      <label for="mint">Token or mint address</label>
+      <div class="token-field"><span id="selected-coin" class="coin sol"><i class="sol-mark"></i></span>
+        <div class="token-entry"><strong id="selected-name">Solana</strong><input id="mint" autocomplete="off" spellcheck="false" aria-label="Solana mint address" placeholder="Paste a Solana mint address" required></div>
+        <button id="edit-mint" class="icon-btn" type="button" title="Enter a mint address" aria-label="Enter a mint address"><svg><use href="#glyph-search"/></svg></button>
+      </div>
+      <div id="tokens" class="token-chips" aria-label="Quick token picks"></div>
+      <label for="amount" class="spend-label">How much will you spend?</label>
+      <div class="amount-field"><span>$</span><input id="amount" inputmode="decimal" value="250" required aria-label="Spend amount in USD"><small>USD</small></div>
+      <div class="amount-chips" id="amounts" aria-label="Quick spend amounts"></div>
+      <button type="submit" class="primary" id="check-button">Check token<svg><use href="#glyph-arrow"/></svg></button>
+      <p id="check-error" class="error" role="alert" hidden></p>
+    </form>
+    <section id="verdict-card" class="card results" aria-label="Token safety verdict">
+      <div class="result-head"><h2>Safety verdict</h2><span class="source-badge" id="verdict-source">Reading data</span></div>
+      <div class="verdict-hero green" id="hero">
+        <div class="hero-copy"><div class="hero-kicker" id="verdict-context">Solana</div><h3 id="verdict" aria-live="polite">Reading token…</h3><p id="summary"></p></div>
+        <div class="seal-art" aria-hidden="true"><i class="orbit o1"></i><i class="orbit o2"></i><i class="spark s1">✦</i><i class="spark s2">✦</i><i class="spark s3">✦</i><span class="medal"><svg><use id="seal-icon" href="#glyph-shield"/></svg></span></div>
+      </div>
+      <div class="breakdown-head"><h3>Behind the verdict</h3><small>5 checks</small></div>
+      <div id="checks"></div>
+    </section>
+  </div>
+
+  <div id="payment" class="columns" hidden>
+    <form id="pay-form" class="card form-card">
+      <div class="card-title"><span class="square sky"><svg><use href="#glyph-receipt"/></svg></span><h2>Checkout details</h2></div>
+      <label for="item">Item name</label><input class="field" id="item" maxlength="96" placeholder="Specialty pour-over coffee" required>
+      <label for="recipient">Recipient wallet</label><input class="field mono" id="recipient" autocomplete="off" spellcheck="false" placeholder="Paste a Solana wallet address" required>
+      <label for="price">Local price</label><div class="price-row"><input id="price" class="field" inputmode="decimal" placeholder="6.50" required><select id="currency" aria-label="Fiat currency"><option>USD</option><option>EUR</option><option>GBP</option><option>JPY</option><option>CAD</option><option>SGD</option></select></div>
+      <label for="pay-token">Pay with</label><select id="pay-token"></select>
+      <input id="pay-mint" class="field mono" aria-label="Custom payment mint" placeholder="Paste a Solana mint address" hidden>
+      <button type="submit" id="create-button" class="primary">Create payment request<svg><use href="#glyph-arrow"/></svg></button>
+      <p id="pay-error" class="error" role="alert" hidden></p>
+    </form>
+    <section class="card receipt" aria-label="Payment request">
+      <div class="result-head"><h2>Payment request</h2><span id="pay-source" class="source-badge">Solana Pay</span></div>
+      <div class="empty-pay" id="empty-pay"><div class="ticket-art" aria-hidden="true"><div class="paper"><svg><use href="#glyph-receipt"/></svg><i></i><i></i></div><b>✦</b></div><h3>Ready when you are</h3><p>Enter an item, price and wallet to create a scannable checkout.</p></div>
+      <div id="receipt-content" hidden>
+        <div class="receipt-heading"><div class="hero-kicker" id="receipt-item"></div><h3 id="quantity"></h3><p id="fiat-line"></p></div>
+        <details class="payment-safety" id="payment-safety"><summary><svg><use href="#glyph-shield"/></svg><strong id="pill"></strong><svg class="chev"><use href="#glyph-chevron"/></svg></summary><p id="pill-detail"></p></details>
+        <div id="pay-tools"><figure><img id="qr" alt="Scan this QR code with a Solana Pay wallet" width="220" height="220"><figcaption>Scan with a Solana Pay wallet</figcaption></figure>
+          <a id="open-wallet" class="primary" href="#">Open in wallet<svg><use href="#glyph-external"/></svg></a>
+          <div class="copy-row"><button type="button" id="copy-pay"><svg><use href="#glyph-copy"/></svg>Copy pay link</button><button type="button" id="copy-blink"><svg><use href="#glyph-link"/></svg>Copy Blink URL</button></div>
+        </div><p id="share-note" class="note"></p><p class="note" role="status" id="copy-status"></p>
+      </div>
+    </section>
+  </div>
+  <footer><div><div class="sources"><span class="data-dot"></span><a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">Data by CoinGecko API</a><b>·</b> GeckoTerminal <b>·</b> Solana RPC</div><div id="time" class="time" aria-live="polite">Reading verified market data…</div></div>
+    <button type="button" class="refresh" id="refresh"><svg><use href="#glyph-refresh"/></svg>Refresh live data</button></footer>
+</main>
+</body></html>

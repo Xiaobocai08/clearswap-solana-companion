@@ -1,0 +1,13 @@
+{
+  "name": "clearswap",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {"node": ">=22.23.4"},
+  "scripts": {
+    "start": "node --v8-pool-size=1 src/server.mjs",
+    "test": "node --v8-pool-size=1 --test --test-concurrency=1",
+    "capture": "node --v8-pool-size=1 --use-env-proxy scripts/capture.mjs"
+  }
+}
